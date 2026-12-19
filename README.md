@@ -14,7 +14,7 @@
 ## 安装
 
 1. 桌面版 Chrome / Edge 安装 [Tampermonkey](https://www.tampermonkey.net/) 扩展
-2. 打开 [ttcdw-autoplay.user.js](https://raw.githubusercontent.com/liflux/ttcdw-autoplay/main/ttcdw-autoplay.user.js)（已装 TM 时自动弹出安装页），或管理面板 → `+` → 粘贴全文 → `Ctrl+S`
+2. 打开 [ttcdw-autoplay.user.js](https://raw.githubusercontent.com/liflux/ttcdw-autoplay/master/ttcdw-autoplay.user.js)（已装 TM 时自动弹出安装页），或管理面板 → `+` → 粘贴全文 → `Ctrl+S`
 3. 打开学习公社课程页，右下角出现「刷课助手」面板即生效
 
 ## 倍速实测（重要）
