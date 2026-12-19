@@ -228,23 +228,21 @@
     say("视频就绪");
   }
 
-  // 载入后跳到第一个未看完的集（已 100% 的集重看不计时长，别浪费墙钟时间）
+  // 跳到第一个未看完的集；目录全部看完 → 换下一门课。
+  // 已 100% 的集重看不计时长，所以每分钟巡检一次，防止卡在已完成的课上空转。
   function skipToUnwatched() {
-    if (skipToUnwatched.done) return;
     const items = [...document.querySelectorAll(".videorevision-catalogue-single")];
     if (!items.length) return;
     const prog = (e) => parseFloat((e.innerText.match(/(\d+(?:\.\d+)?)\s*%/) || [])[1] || "0");
     const target = items.find(e => prog(e) < 100);
-    if (target && !target.classList.contains("on")) {
-      skipToUnwatched.done = true;
-      say("跳到未看完的集…");
-      target.click();
-    } else if (target && target.classList.contains("on")) {
-      skipToUnwatched.done = true; // 已在正确的集上
-    } else if (items.every(e => prog(e) >= 100)) {
-      skipToUnwatched.done = true;
-      planNext(); // 全部看完 → 换课
+    if (target) {
+      if (!target.classList.contains("on")) {
+        say("跳到未看完的集…");
+        target.click();
+      }
+      return;
     }
+    planNext(); // 全部看完 → 换课
   }
 
   function activeItem() {
@@ -356,8 +354,9 @@
     hookVideo(v);
     v.addEventListener("ended", () => { if (!wasEnded) { wasEnded = true; onEnded(); } });
     v.addEventListener("play", () => { wasEnded = false; });
-    // 目录渲染稍晚，多次尝试
+    // 目录渲染稍晚，多次尝试；之后每分钟巡检（防止卡在已完成的课上空转）
     for (let k = 0; k < 10; k++) { setTimeout(skipToUnwatched, 2000 + k * 3000); }
+    setInterval(skipToUnwatched, 60000);
 
     refreshStageLeft();
     setInterval(refreshStageLeft, 60000);
